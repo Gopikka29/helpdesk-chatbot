@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Helpdesk Bot</title></head><body style="font-family:Arial;max-width:800px;margin:20px auto">
+<h1>Helpdesk Chatbot (Demo)</h1>
+<input id="q" placeholder="Ask support question"><button onclick="ask()">Ask</button>
+<div id="out"></div>
+<hr>
+<h3>Knowledge base (admin)</h3>
+<form onsubmit="addKb(event)"><input id="kq" placeholder="question"><input id="ka" placeholder="answer"><input id="kt" placeholder="tags"><button>Add</button></form>
+<div id="kb"></div>
+<script>
+async function ask(){ const q=document.getElementById('q').value; const res=await fetch('/api/search?q='+encodeURIComponent(q)); const data=await res.json(); document.getElementById('out').innerHTML = data.map(d=>`<div><b>${d.question}</b><br>${d.answer}</div>`).join('') || 'No answer found'; }
+async function loadKb(){ const r=await fetch('/api/kb'); const data=await r.json(); document.getElementById('kb').innerHTML = data.map(d=>`<div><b>${d.question}</b> - ${d.tags}</div>`).join(''); }
+async function addKb(e){ e.preventDefault(); await fetch('/api/kb', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({question:document.getElementById('kq').value, answer:document.getElementById('ka').value, tags:document.getElementById('kt').value})}); loadKb(); }
+loadKb();
+</script>
+</body></html>

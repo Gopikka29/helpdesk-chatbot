@@ -1,2 +1,13 @@
-# helpdesk-chatbot
-A helpdesk assistant chatbot powered by Flask and a simple knowledge-base engine. Supports keyword search, admin KB management, and a minimal web UI. Demonstrates backend logic, API design, and NLP-inspired features.
+# Helpdesk Chatbot (Flask + Simple KB Search)
+
+Demo helpdesk QA system:
+- Small knowledge-base stored in SQLite
+- Simple keyword search API to match questions/tags
+- Minimal frontend to ask questions and add KB entries
+
+Run:
+```
+pip install flask
+python app.py
+```
+Open http://127.0.0.1:5000
